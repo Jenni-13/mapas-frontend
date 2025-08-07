@@ -1,0 +1,26 @@
+<div class="admin-container">
+  <h2>Panel de Entregas</h2>
+
+  <div class="content-wrapper">
+    <!-- Mapa (70%) -->
+    <div class="map-section">
+      <div id="delivery-map" class="map-container"></div>
+    </div>
+
+    <!-- Lista de Paquetes (30%) -->
+    <div class="deliveries-section">
+      <h3>Tus Paquetes</h3>
+      <div *ngFor="let pkg of packages" class="package-card">
+        <p><strong>ID:</strong> {{ pkg.id }}</p>
+        <p><strong>Dirección:</strong> {{ pkg.direccion_entrega }}</p>
+        <p><strong>Estado:</strong> 
+          <select [(ngModel)]="pkg.status" (change)="updatePackageStatus(pkg.id, pkg.status)">
+            <option value="En transito">En tránsito</option>
+            <option value="Entregado">Entregado</option>
+            <option value="Regresado">Regresado</option>
+          </select>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>

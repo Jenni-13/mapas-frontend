@@ -1,0 +1,33 @@
+<div class="admin-container">
+  <h2>Panel de Administración</h2>
+  
+  <!-- Contenedor principal flexible -->
+  <div class="content-wrapper">
+    <!-- Mapa (ocupa 70% del espacio) -->
+    <div class="map-section">
+      <div id="admin-map" class="map-container"></div>
+    </div>
+    
+    <!-- Lista de Repartidores (ocupa 30%) -->
+    <div class="deliveries-section">
+      <p-card header="Repartidores">
+        <!-- ... (tu tabla actual) ... -->
+      </p-card>
+    </div>
+  </div>
+<!-- Modal de Asignación -->
+<p-dialog header="Asignar Paquete" [(visible)]="selectedDelivery" [modal]="true">
+  <div *ngIf="selectedDelivery">
+    <select [(ngModel)]="selectedPackage" class="form-select" aria-label="Seleccione un paquete">
+      <option value="" disabled selected>Seleccione un paquete</option>
+      <option *ngFor="let paquete of packages" [ngValue]="paquete">
+        {{ paquete.direccion_entrega }}
+      </option>
+    </select>
+
+    <div class="button-group" style="margin-top: 1rem;">
+      <button pButton label="Cancelar" (click)="selectedDelivery = null"></button>
+      <button pButton label="Asignar" (click)="assignPackage()"></button>
+    </div>
+  </div>
+</p-dialog>
